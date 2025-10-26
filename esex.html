@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES6 Features Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: bisque;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: black;
+            color: white;
+            border: 1px solid #ddd;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px 0;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>ES6 Features</h1>
+    <button onclick="runES6Examples()">Run ES6 Code</button>
+
+    <!-- ES6_1 Output -->
+    <div class="output" id="es6-1-output">
+        <h3>ES6_1: let, const, Template Literals, Default Parameters</h3>
+    </div>
+
+    <!-- ES6_2 Output -->
+    <div class="output" id="es6-2-output">
+        <h3>ES6_2: Destructuring, Spread Operator, Rest Operator</h3>
+    </div>
+
+    <!-- ES6_3 Output -->
+    <div class="output" id="es6-3-output">
+        <h3>ES6_3: Arrow Functions, Classes</h3>
+    </div>
+
+    <script>
+
+        const greeting = 'Hello';
+        let name = 'Hari';
+
+        const greetUser = (userName = 'Luffy') => {
+            return `${greeting}, ${userName}!`; 
+        };
+
+        const person = { name: 'Zoro', age: 25 };
+        const { name: personName, age } = person; 
+
+        const numbers = [1, 2, 3, 4];
+        const [first, second, ...rest] = numbers; 
+
+        const sum = (...args) => args.reduce((total, num) => total + num, 0); 
+
+
+        const add = (a, b) => a + b; // Concise arrow function
+
+        class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+
+            introduce() {
+                return `Hi, I'm ${this.name} and I'm ${this.age} years old.`; 
+            }
+        }
+
+        // Function to display all results
+        function runES6Examples() {
+            // ES6_1 
+            const es6_1_result = `
+                <p>1. Greet User with 'Hari': ${greetUser(name)} </p>
+                <p>2. Greet User with default 'Luffy': ${greetUser()} </p>
+            `;
+            document.getElementById('es6-1-output').innerHTML = es6_1_result;
+
+            // ES6_2
+            const es6_2_result = `
+                <p>1. Destructured name and age from object: ${personName}, ${age} </p>
+                <p>2. First and second numbers from array: ${first}, ${second} </p>
+                <p>3. Rest of the numbers from array: ${rest} </p>
+                <p>4. Sum of numbers (1, 2, 3, 4): ${sum(1, 2, 3, 4)} </p>
+            `;
+            document.getElementById('es6-2-output').innerHTML = es6_2_result;
+
+            // ES6_3
+            const person1 = new Person('Sanjii', 25);
+            const es6_3_result = `
+                <p>1. Arrow function sum: ${add(5, 10)} </p>
+                <p>2. Person introduction: ${person1.introduce()} </p>
+            `;
+            document.getElementById('es6-3-output').innerHTML = es6_3_result;
+        }
+    </script>
+</body>
+</html>
